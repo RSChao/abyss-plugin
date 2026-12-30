@@ -67,6 +67,11 @@ public class events implements Listener {
         fly.use(new TechniqueContext(p2, ev.getItem()));
     }
 
+    public static List<String> getAllGroupIDs(Player p){
+        List<String> groupIds = Plugin.getPlugin(Plugin.class).getConfig().getStringList(sanitizePlayerName(p.getName()) + ".groupids");
+        return groupIds;
+    }
+
     @EventHandler
     void onPlayerUseTech(PlayerInteractEvent ev){
         Player p = ev.getPlayer();

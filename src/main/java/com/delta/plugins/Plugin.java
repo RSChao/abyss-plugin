@@ -7,12 +7,14 @@ import com.delta.plugins.commands.*;
 import com.delta.plugins.darkworld.DarkWorldEvents;
 import com.delta.plugins.darkworld.DarkWorldRegistry;
 import com.delta.plugins.events.PitEvents;
+import com.delta.plugins.events.events;
 import com.delta.plugins.events.specialEvents.DeltaGraveEvent;
 import com.delta.plugins.events.specialEvents.QuestionmarkAbyss;
 import com.delta.plugins.items.Items;
 import com.delta.plugins.items.PitItems;
 import com.delta.plugins.techs.*;
 import com.delta.plugins.techs.Void;
+import com.delta.plugins.towerDefense.command.TowerCommandsMain;
 import com.delta.plugins.whacka.WhackaListener;
 import com.delta.plugins.whacka.WhackaLocationCommand;
 import com.delta.plugins.whacka.WhackaManager;
@@ -23,6 +25,8 @@ import com.fren_gor.ultimateAdvancementAPI.advancement.display.AdvancementDispla
 import com.fren_gor.ultimateAdvancementAPI.advancement.display.AdvancementFrameType;
 import com.fren_gor.ultimateAdvancementAPI.util.AdvancementKey;
 import com.fren_gor.ultimateAdvancementAPI.util.CoordAdapter;
+import com.rschao.plugins.techniqueAPI.tech.register.SubRegistryBuilder;
+import com.rschao.plugins.techniqueAPI.tech.register.TechniqueSubRegistry;
 import de.slikey.effectlib.EffectManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -36,6 +40,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.logging.Logger;
 
 /*
@@ -59,7 +64,10 @@ public class Plugin extends JavaPlugin implements Listener
          DarkWorldRegistry.InitItems();
          initCommands();
          // Initialize techniques
+          TechniqueSubRegistry registry = new SubRegistryBuilder("abyss").setConfigFilePath(getDataFolder() + "/config.yml").setGroupIDGetter(events::getAllGroupIDs).build();
+          registry.openRegistry();
          initTechniques();
+         registry.closeRegistry();
          // Register events
          initEvents();
       }
@@ -193,13 +201,14 @@ public class Plugin extends JavaPlugin implements Listener
       combat_will.register();
       Void.register();
       ShowdownMan.register();
-      if(BlenderOfDoom.getGroup() != "default_group") {
+      if(!Objects.equals(BlenderOfDoom.getGroup(), "default_group")) {
           BlenderOfDoom.register(BlenderOfDoom.getGroup());
       }
   }
 
   static void initCommands(){
 
+      TowerCommandsMain.cmd.register();
       givesword.command.register();
       setAbyss.command.register();
       // Registrar el nuevo comando que da todas las abyss ID
