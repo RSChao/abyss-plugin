@@ -180,7 +180,7 @@ public class OriginDepleter {
         }.runTaskTimer(plugin, 0L, 1L);
     });
 
-    static Technique slashes = new Technique("heavenly_slashes", "Heavenly rain of oblivion", new TechniqueMeta(false, cooldownHelper.minutesToMiliseconds(30), List.of("Ascension attack dealing massive damage.")), TargetSelectors.self(), TechRegistry.getById("ascension_of_abundance").getAction());
+    static Technique slashes = new Technique("heavenly_slashes", "Heavenly rain of oblivion", new TechniqueMeta(false, cooldownHelper.minutesToMiliseconds(30), List.of("Ascension attack dealing massive damage.")), TargetSelectors.self(), TechRegistry.getSubRegistry("fruits").getById("ascension_of_abundance").getAction());
 
 
     public static Technique present = new Technique("present", "Oblivion's present", new TechniqueMeta(false, cooldownHelper.minutesToMiliseconds(25), List.of("Applies various buffs if the player has Origin.")), TargetSelectors.self(), (ctx, token) ->{
